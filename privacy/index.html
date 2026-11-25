@@ -38,7 +38,7 @@
       <!-- English -->
       <article class="doc" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective date: November 20, 2026</p>
+        <p class="meta">Effective date: November 25, 2026</p>
 
         <p>
           Filecipher (“the app”) is a file manager that stores files on your device and, if you choose, syncs them
@@ -95,9 +95,10 @@
 
         <h2>5. Time capsules</h2>
         <ul>
-          <li>A time capsule is encrypted on your device with a random key. The key is sealed to a future round of the public <a href="https://drand.love" rel="noopener">drand</a> network and opens only with the signature of that round, published at the chosen date.</li>
-          <li>To open a capsule after its date, the app downloads that signature from public drand relays (<code>api.drand.sh</code>, <code>drand.cloudflare.com</code>, <code>api2.drand.sh</code>). Only the round number is sent; the relay sees your IP address like any website. No account and no personal data are involved.</li>
-          <li>Neither the developer nor anyone else can open a capsule before its date.</li>
+          <li>A time capsule is encrypted on your device with a random key. The key is sealed to a future round of the public <a href="https://drand.love" rel="noopener">drand</a> network. The app selects a round scheduled at or after your chosen date; its signature allows the key to be recovered.</li>
+          <li>To open a capsule after its date, the app requests that signature over HTTPS from public drand relays (<code>api.drand.sh</code>, <code>drand.cloudflare.com</code>, <code>api2.drand.sh</code>). The request identifies the public drand chain and round number. The relay receives your IP address and technical information about the HTTPS request. No drand account is required; file contents, file names, encryption keys and passwords are not sent to the relay.</li>
+          <li>Protection before the chosen date depends on the security of the cryptography and on fewer than the threshold number of drand participants colluding or being compromised, so that the round's signature cannot be produced early. This is not an unconditional guarantee. See <a href="https://docs.drand.love/docs/timelock-encryption/" rel="noopener">drand's security assumptions</a>.</li>
+          <li>Opening a capsule requires the signature to have been published and to be available from a relay, and an internet connection to download it. If the network stops publishing signatures or the relays are unavailable, opening may be delayed or become impossible. Once the signature is public, anyone with a copy of the capsule can decrypt it.</li>
         </ul>
 
         <h2>6. Biometric lock</h2>
@@ -106,12 +107,16 @@
         <h2>7. No analytics, ads or tracking</h2>
         <p>The app contains no analytics, advertising, crash-reporting or tracking services, and makes no network requests other than to the cloud services you connect and, for time capsules, to the public drand relays.</p>
 
-        <h2>8. Deleting your data and revoking access</h2>
+        <h2>8. Data retention, deletion and revoking access</h2>
         <ul>
-          <li>Disconnecting Google Drive in the app removes the sign-in tokens from your device.</li>
-          <li>You can revoke the app's access at any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
-          <li>To delete the app's hidden data in Google Drive: Google Drive → Settings → Manage apps → Filecipher → Options → Delete hidden app data.</li>
-          <li>Uninstalling the app removes its local data from your device.</li>
+          <li>Files and their metadata stay in the storage you selected until you delete them. Moving a file or folder to the app's Trash keeps its contents in that storage and allows you to restore it; this does not permanently delete it.</li>
+          <li>The default Trash retention period is <strong>30 days</strong> from the time an item is moved to Trash. In Settings → Trash, you can choose <strong>7, 30 or 90 days</strong>, or keep items until you delete them manually.</li>
+          <li>Expired items are cleaned up when the app starts, when you open Trash, and when you change the retention setting. Cleanup runs in the app, not continuously on a server; cloud cleanup requires the storage to be connected and accessible.</li>
+          <li>You can permanently delete individual items or empty Trash before the retention period ends. These actions remove the entries from the app and request deletion of their stored contents; the app can no longer restore them. If the storage reports an error, contents may remain even if the entries have disappeared from the app. Cloud providers control their own backups and retention after a deletion request.</li>
+          <li>Disconnecting a cloud storage does <strong>not delete its files</strong>. Disconnecting Google Drive removes the saved sign-in token and account email from this device and attempts to revoke the token at Google. You can also revoke access at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+          <li>To delete all of the app's hidden data in Google Drive: Google Drive → Settings → Manage apps → Filecipher → Options → Delete hidden app data. For iCloud, delete files in the app while the storage is connected, or use Apple's iCloud storage management controls.</li>
+          <li>Settings stay on the device until you change them or clear the app's local data using the operating system's controls. Saved Google sign-in credentials stay in the system's secure storage until you disconnect Google Drive. Uninstalling the app does not delete cloud files; removal of local data and secure-store credentials depends on the operating system.</li>
+          <li>Encryption passwords are not saved. Derived keys are kept in memory until the files are locked or the session ends. Temporary copies used to open files are cleaned up on locking, normal app exit and the next app start; after an interrupted session they may remain until that cleanup succeeds.</li>
         </ul>
 
         <h2>9. Children</h2>
@@ -127,7 +132,7 @@
       <!-- Russian -->
       <article class="doc" lang="ru">
         <h1>Политика конфиденциальности</h1>
-        <p class="meta">Дата вступления в силу: 20 ноября 2026 г.</p>
+        <p class="meta">Дата вступления в силу: 25 ноября 2026 г.</p>
 
         <p>
           Filecipher («приложение») — файловый менеджер, который хранит файлы на вашем устройстве и, если вы захотите,
@@ -185,9 +190,10 @@
 
         <h2>5. Капсулы времени</h2>
         <ul>
-          <li>Капсула шифруется на устройстве случайным ключом. Ключ запечатывается под будущий раунд публичной сети <a href="https://drand.love" rel="noopener">drand</a> и открывается только подписью этого раунда, которая публикуется в выбранную дату.</li>
-          <li>Чтобы открыть капсулу после даты, приложение скачивает эту подпись с публичных серверов drand (<code>api.drand.sh</code>, <code>drand.cloudflare.com</code>, <code>api2.drand.sh</code>). Передаётся только номер раунда; сервер видит ваш IP-адрес, как любой сайт. Аккаунтов и персональных данных здесь нет.</li>
-          <li>Ни разработчик, ни кто-либо ещё не может открыть капсулу раньше её даты.</li>
+          <li>Капсула шифруется на устройстве случайным ключом. Ключ запечатывается под будущий раунд публичной сети <a href="https://drand.love" rel="noopener">drand</a>. Приложение выбирает раунд, запланированный на выбранную дату или позже; его подпись позволяет восстановить ключ.</li>
+          <li>Чтобы открыть капсулу после даты, приложение запрашивает эту подпись по HTTPS с публичных серверов drand (<code>api.drand.sh</code>, <code>drand.cloudflare.com</code>, <code>api2.drand.sh</code>). Запрос содержит идентификатор публичной цепочки drand и номер раунда. Сервер получает ваш IP-адрес и технические сведения об HTTPS-запросе. Аккаунт drand не нужен; содержимое и имена файлов, ключи шифрования и пароли серверу не отправляются.</li>
+          <li>Защита до выбранной даты зависит от стойкости криптографии и от того, что число вступивших в сговор или скомпрометированных участников drand меньше порогового: иначе подпись раунда может быть получена раньше срока. Это не безусловная гарантия. Подробнее — в <a href="https://docs.drand.love/docs/timelock-encryption/" rel="noopener">описании допущений безопасности drand</a>.</li>
+          <li>Для открытия капсулы подпись должна быть опубликована и доступна на сервере; для её скачивания нужен интернет. Если сеть перестанет публиковать подписи или серверы недоступны, открытие может задержаться или стать невозможным. После публикации подписи любой обладатель копии капсулы может её расшифровать.</li>
         </ul>
 
         <h2>6. Блокировка по биометрии</h2>
@@ -196,12 +202,16 @@
         <h2>7. Без аналитики, рекламы и слежки</h2>
         <p>В приложении нет аналитики, рекламы, сбора отчётов о сбоях и трекеров. Оно не делает сетевых запросов, кроме запросов к подключённым вами облачным сервисам и, для капсул времени, к публичным серверам drand.</p>
 
-        <h2>8. Удаление данных и отзыв доступа</h2>
+        <h2>8. Хранение, удаление данных и отзыв доступа</h2>
         <ul>
-          <li>Отключение Google Диска в приложении удаляет токены входа с устройства.</li>
-          <li>Отозвать доступ приложения можно в любой момент на странице <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
-          <li>Удалить скрытые данные приложения на Google Диске: Google Диск → Настройки → Управление приложениями → Filecipher → Параметры → Удалить скрытые данные приложения.</li>
-          <li>При удалении приложения его локальные данные удаляются с устройства.</li>
+          <li>Файлы и их метаданные остаются в выбранном вами хранилище, пока вы их не удалите. Перемещение файла или папки в корзину приложения сохраняет содержимое в этом хранилище и позволяет восстановить его; это ещё не окончательное удаление.</li>
+          <li>По умолчанию срок хранения в корзине — <strong>30 дней</strong> с момента перемещения в неё. В разделе «Настройки» → «Корзина» можно выбрать <strong>7, 30 или 90 дней</strong> либо хранение до ручного удаления.</li>
+          <li>Очистка записей с истёкшим сроком запускается при старте приложения, открытии корзины и изменении срока хранения. Она выполняется приложением, а не непрерывно на сервере; для очистки облачного хранилища оно должно быть подключено и доступно.</li>
+          <li>Вы можете окончательно удалить отдельные записи или очистить корзину до истечения срока. Эти действия удаляют записи из приложения и отправляют запрос на удаление их содержимого из хранилища; восстановить их в приложении уже нельзя. Если хранилище сообщает об ошибке, содержимое может сохраниться, даже если записи исчезли из приложения. Облачные провайдеры самостоятельно определяют сроки хранения своих резервных копий и данных после запроса на удаление.</li>
+          <li>Отключение облачного хранилища <strong>не удаляет находящиеся в нём файлы</strong>. При отключении Google Диска с этого устройства удаляются сохранённый токен входа и адрес аккаунта, а приложение пытается отозвать токен у Google. Отозвать доступ можно также на странице <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+          <li>Удалить все скрытые данные приложения на Google Диске: Google Диск → Настройки → Управление приложениями → Filecipher → Параметры → Удалить скрытые данные приложения. В iCloud удалите файлы в приложении при подключённом хранилище либо воспользуйтесь средствами управления хранилищем iCloud от Apple.</li>
+          <li>Настройки остаются на устройстве, пока вы не измените их или не очистите локальные данные приложения средствами операционной системы. Сохранённые данные входа Google остаются в защищённом хранилище системы до отключения Google Диска. Удаление приложения не удаляет облачные файлы; удаление локальных данных и записей защищённого хранилища зависит от операционной системы.</li>
+          <li>Пароли шифрования не сохраняются. Полученные из них ключи хранятся в памяти до блокировки файлов или завершения сеанса. Временные копии для открытия файлов очищаются при блокировке, штатном завершении приложения и следующем запуске; после прерванного сеанса они могут оставаться до успешной очистки.</li>
         </ul>
 
         <h2>9. Дети</h2>
