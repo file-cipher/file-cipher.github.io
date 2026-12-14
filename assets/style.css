@@ -310,6 +310,10 @@ header {
   opacity: 0.92;
 }
 
+.callout p + p {
+  margin-top: 10px;
+}
+
 .callout strong {
   display: block;
   margin-bottom: 4px;
@@ -413,6 +417,19 @@ footer a {
 }
 
 @media (max-width: 600px) {
+  .bar {
+    height: auto;
+    min-height: 64px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bar nav {
+    flex-wrap: wrap;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }
