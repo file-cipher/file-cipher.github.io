@@ -1,0 +1,76 @@
+<!doctype html>
+<html
+  lang="en"
+  data-lang="en"
+  data-title-ru="Поддержать автора — Filecipher"
+  data-title-en="Support the author — Filecipher"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Support the independent development of Filecipher. Optional crypto donations, no wallet connection required."
+    />
+    <title>Support the author — Filecipher</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/lang.js"></script>
+    <script src="support.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"><img src="../assets/icon.svg" alt="" />Filecipher</a>
+        <nav>
+          <a href="../"><span lang="ru">На главную</span><span lang="en">Home</span></a>
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-set-lang="ru">RU</button><button type="button" data-set-lang="en">EN</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap support-page">
+      <section class="support-intro">
+        <span class="support-heart" aria-hidden="true">♡</span>
+        <h1 data-support-text="title"></h1>
+        <p data-support-text="description"></p>
+      </section>
+      <section class="support-form card">
+        <div class="support-inputs">
+          <label
+            ><span data-support-text="currency"></span
+            ><select id="currency"></select></label
+          ><label
+            ><span data-support-text="network"></span
+            ><select id="network"></select
+          ></label>
+        </div>
+        <div class="support-code">
+          <img id="qr" width="220" height="220" alt="" />
+          <div>
+            <strong id="asset-name"></strong>
+            <p data-support-text="qrHint"></p>
+          </div>
+        </div>
+        <label class="address-label" data-support-text="address"></label
+        ><code id="address" class="support-address"></code
+        ><button id="copy" class="btn" type="button" data-support-text="copy"></button>
+        <p id="copy-error" role="alert"></p>
+        <p id="network-hint" class="network-hint"></p>
+        <details id="contract-details" hidden>
+          <summary data-support-text="contract"></summary>
+          <code id="contract"></code>
+        </details>
+        <p class="optional" data-support-text="optional"></p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Filecipher</span
+        ><a href="../privacy/"><span lang="ru">Конфиденциальность</span><span lang="en">Privacy</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
