@@ -1,5 +1,5 @@
 .support-page {
-  max-width: 800px;
+  max-width: 580px;
   padding-top: 40px;
   padding-bottom: 60px;
 }
@@ -45,8 +45,7 @@
 }
 .support-code {
   display: flex;
-  align-items: center;
-  gap: 26px;
+  justify-content: center;
   margin: 28px 0;
 }
 .support-code img {
@@ -77,23 +76,12 @@
   cursor: pointer;
   font: inherit;
 }
-.network-hint {
-  color: #b7c8ff;
-  background: #3546b022;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 14px;
+.network-hint,
+.optional {
+  text-align: center;
+  color: var(--muted, #a5b0cd);
+  font-size: 13px;
   line-height: 1.65;
-}
-#contract {
-  display: block;
-  overflow-wrap: anywhere;
-  padding-top: 8px;
-  font-size: 12px;
-}
-#contract-details summary {
-  cursor: pointer;
-  font-size: 12px;
 }
 #copy-error {
   color: #f2a9b8;
