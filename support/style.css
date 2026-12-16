@@ -32,9 +32,9 @@
 .support-inputs select {
   width: 100%;
   padding: 14px;
-  color: #edf0ff;
-  background: #17213a;
-  border: 1px solid #445071;
+  color: var(--text);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
   border-radius: 12px;
   font: inherit;
 }
@@ -46,6 +46,7 @@
 .support-code {
   display: flex;
   justify-content: center;
+  align-items: center;
   margin: 28px 0;
 }
 .support-code img {
@@ -65,8 +66,9 @@
   overflow-wrap: anywhere;
   user-select: text;
   padding: 16px;
-  background: #0b1325;
-  border: 1px solid #2d3953;
+  color: var(--text);
+  background: var(--chip);
+  border: 1px solid var(--border);
   border-radius: 12px;
   line-height: 1.65;
 }
@@ -75,6 +77,10 @@
   margin-top: 12px;
   cursor: pointer;
   font: inherit;
+  justify-content: center;
+  border: 0;
+  background: var(--primary);
+  color: var(--surface-solid);
 }
 .network-hint,
 .optional {
